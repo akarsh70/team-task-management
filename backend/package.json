@@ -10,7 +10,8 @@
     "worker": "node src/jobs/worker.js",
     "migrate": "node src/db/migrate.js",
     "seed": "node src/db/seed.js",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js tests/unit --runInBand",
+    "test:integration": "cross-env DB_NAME=tms_test node src/db/migrate.js && cross-env DB_NAME=tms_test node --experimental-vm-modules node_modules/jest/bin/jest.js tests/integration --runInBand"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
